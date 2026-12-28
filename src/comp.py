@@ -75,6 +75,9 @@ STEAM = dict(s1a=.10, s1b=.20, s2a=.20, s2b=.20, s2c=.06, s3a=.24, s3b=.16, s4d=
 def frame(f):
     t = f / FPS; name = next(n for n, (a, b) in SH.items() if a <= t + 1e-6 < b); a0, b0 = SH[name]; k = f - round(a0 * FPS)
     im = cv2.imread(f'{W}/fr/{name}_{k:03d}.png', -1).astype('f4') / 255; al = im[..., 3:]; fg = np.dstack([im[..., :3] * al, al])
+    # el alfa sale sin limpiar del render: se suaviza sólo en bordes desenfocados o movidos
+    A = al[..., 0]; w = cv2.blur(((A > .03) & (A < .97)).astype('f4'), (7, 7)); w = np.clip(cv2.GaussianBlur(w, (0, 0), 2) * 3 - .75, 0, 1)[..., None]
+    if w.max() > 0: fg = fg * (1 - w) + cv2.GaussianBlur(fg, (0, 0), 2.6) * w
     if name == 's1b': fg = cv2.warpAffine(fg, np.float32([[1, 0, fg.shape[1] * .185], [0, 1, 0]]), (fg.shape[1], fg.shape[0]))
     fg = cv2.resize(fg, (X, Y), interpolation=cv2.INTER_CUBIC); fg += (fg - cv2.GaussianBlur(fg, (0, 0), 2.6)) * .75; np.clip(fg, 0, 1, out=fg)
     al = fg[..., 3:]; fg = fg[..., :3]

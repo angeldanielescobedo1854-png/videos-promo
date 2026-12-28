@@ -15,7 +15,7 @@ m = load('music'); mus = np.zeros((N, 2))
 # el golpe de entrada (7.95 s) cae en 5.0 s; se repiten 2 compases para que el golpe final caiga en 27.0 s
 A = fade(cut(m, 2.96, 17.95), .3, .012); B = fade(cut(m, 13.938, 30), .012, .3); put(mus, A, 0); put(mus, B, 17.95 - 2.96 - .012)
 vo = load('vo'); v = np.zeros((N, 2))
-for a, b, t in ((.0, 3.75, 1.15), (3.98, 8.95, 5.85), (9.1, 12.75, 11.95), (12.86, 16.35, 19.1), (16.52, 17.55, 26.93), (17.7, 20.0, 27.72)): put(v, fade(cut(vo, a, b), .01, .05), t)
+for a, b, t in ((.05, 3.6, 1.15), (3.85, 8.7, 5.8), (8.95, 12.6, 11.85), (12.70, 16.25, 19.0), (16.30, 17.55, 26.88), (17.62, 19.83, 27.78)): put(v, fade(cut(vo, a, b), .01, .05), t)
 v = filt(v, 'highpass', 70); v = v / np.abs(v).max(); v = np.tanh(v * 1.9) / np.tanh(1.9)
 fx = np.zeros((N, 2)); siz, cr, wh, im = (norm(load(n)) for n in ('sizzle', 'crunch', 'whoosh', 'impact'))
 s = fade(siz[:int(5.4 * SR)], .05, .5); put(fx, s, 0, .55); put(fx, fade(siz[:int(4 * SR)], .5, 1), 11.4, .12); put(fx, fade(siz[:int(4 * SR)], .5, 1), 15, .12)
