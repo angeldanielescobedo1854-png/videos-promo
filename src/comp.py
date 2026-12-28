@@ -47,7 +47,7 @@ def text(t, name):
     """(máscara, detrás_del_producto)"""
     M = np.zeros((Y, X), 'f4'); beh = True
     if name == 's1b':
-        for i, (w, s, tt) in enumerate((('NOTHING', 640, 2.35), ('HITS LIKE', 640, 2.75), ('THIS.', 640, 3.15))): word(M, w, s, 170, 480 + i * 600, t, tt, 4.93, anchor='l', drift=.008)
+        for i, (w, s, tt) in enumerate((('NOTHING', 465, 2.35), ('HITS', 465, 2.6), ('LIKE', 465, 2.85), ('THIS.', 465, 3.1))): word(M, w, s, 170, 405 + i * 450, t, tt, 4.93, anchor='l', drift=.008)
     elif name in ('s2b', 's2c') and t > 7.45: word(M, '100% CRUNCH.', 700, X / 2, 1640, t, 7.5, 10.93, drift=.012, frm=2.2); beh = False
     elif name == 's3a':
         for w, x, y, tt, an in (('THE', 150, 640, 12.0, 'l'), ('TASTE', 150, 1090, 12.25, 'l'), ('YOU', X - 150, 640, 12.5, 'r'), ('KNOW.', X - 150, 1090, 12.75, 'r')): word(M, w, 465, x, y, t, tt, 14.93, anchor=an, drift=.008)
