@@ -1,6 +1,6 @@
 # videos-promo
 
-## The Original Crunch (concepto independiente, 30 s)
+## El Crujido Original (concepto independiente, 30 s)
 
 `output/the_original_crunch_4k.mp4`: 3840×2160, 24 fps, H.264 + AAC.
 

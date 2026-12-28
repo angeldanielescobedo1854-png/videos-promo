@@ -47,15 +47,15 @@ def text(t, name):
     """(máscara, detrás_del_producto)"""
     M = np.zeros((Y, X), 'f4'); beh = True
     if name == 's1b':
-        for i, (w, s, tt) in enumerate((('NOTHING', 410, 2.35), ('HITS', 410, 2.6), ('LIKE', 410, 2.85), ('THIS.', 410, 3.1))): word(M, w, s, 170, 480 + i * 405, t, tt, 4.93, anchor='l', drift=.008)
-    elif name in ('s2b', 's2c') and t > 7.45: word(M, '100% CRUNCH.', 560, X / 2, 1690, t, 7.5, 10.93, drift=.012, frm=2.2); beh = False
+        for i, (w, s, tt) in enumerate((('NADA', 410, 2.35), ('SABE', 410, 2.6), ('COMO', 410, 2.85), ('ESTO.', 410, 3.1))): word(M, w, s, 170, 480 + i * 405, t, tt, 4.93, anchor='l', drift=.008)
+    elif name in ('s2b', 's2c') and t > 7.45: word(M, '100% CRUJIENTE.', 480, X / 2, 1690, t, 7.5, 10.93, drift=.012, frm=2.2); beh = False
     elif name == 's3a':
-        for w, x, y, tt, an in (('THE', 150, 640, 12.0, 'l'), ('TASTE', 150, 1090, 12.25, 'l'), ('YOU', X - 150, 640, 12.5, 'r'), ('KNOW.', X - 150, 1090, 12.75, 'r')): word(M, w, 465, x, y, t, tt, 14.93, anchor=an, drift=.008)
+        for w, x, y, tt, an in (('EL', 150, 640, 12.0, 'l'), ('SABOR', 150, 1015, 12.25, 'l'), ('QUE', X - 150, 640, 12.5, 'r'), ('CONOCES.', X - 150, 1015, 12.75, 'r')): word(M, w, 325, x, y, t, tt, 14.93, anchor=an, drift=.008)
     elif name == 's4h':
-        ws = (('MAKE IT', 22.62), ('A KFC', 22.95), ('MOMENT.', 23.28)); sz = 410; gap = 85; wd = [glyphs(w, sz).shape[1] for w, _ in ws]; x = (X - sum(wd) - 2 * gap) / 2
+        ws = (('HAZLO UN', 22.62), ('MOMENTO', 22.95), ('KFC.', 23.28)); sz = 385; gap = 100; wd = [glyphs(w, sz).shape[1] for w, _ in ws]; x = (X - sum(wd) - 2 * gap) / 2
         for (w, tt), q in zip(ws, wd): word(M, w, sz, x + q / 2, 420, t, tt, 24.95, drift=.004); x += q + gap
     elif name == 's5b':
-        word(M, "IT'S FINGER", 540, X / 2, 820, t, 27.05, 99, drift=.010); word(M, "LICKIN' GOOD.", 540, X / 2 - 40, 1360, t, 27.45, 99, drift=.010); beh = None
+        word(M, "PARA CHUPARSE", 470, X / 2, 820, t, 27.05, 99, drift=.010); word(M, "LOS DEDOS.", 540, X / 2, 1360, t, 27.45, 99, drift=.010); beh = None
     return M, beh
 
 def blast(t, t0, k): return math.exp(-(t - t0) * k) if t >= t0 else 0
@@ -129,7 +129,7 @@ def frame(f):
             im = cv2.resize(h, (X, Y)) * (1 + .25 * e)
     im *= VIG if name != 's5b' else (.35 + .65 * VIG)
     if name == 's5b':   # cierre: título y aviso
-        L = np.zeros((Y, X), 'f4'); word(L, 'THE ORIGINAL CRUNCH', 118, X / 2, 350, t, 27.9, 99, drift=0, track=26, frm=1.15)
+        L = np.zeros((Y, X), 'f4'); word(L, 'EL CRUJIDO ORIGINAL', 118, X / 2, 350, t, 27.9, 99, drift=0, track=26, frm=1.15)
         q = sm((t - 28.0) / .4); w = glyphs('CONCEPTO INDEPENDIENTE. NO ES UNA CAMPAÑA OFICIAL NI ESTÁ AFILIADO A KFC.', 52, 5); h, ww = w.shape; L[1985:1985+h, (X-ww)//2:(X-ww)//2+ww] = np.maximum(L[1985:1985+h, (X-ww)//2:(X-ww)//2+ww], w * q * .85)
         im = im * (1 - L[..., None]) + np.array([.80, .93, 1.], 'f4') * L[..., None]
     if t < .5: im *= sm(t / .5)
